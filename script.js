@@ -1,20 +1,33 @@
 let humanScore = 0;
 let computerScore = 0;
 
-function getComputerChoice() {
-    const random = Math.floor(Math.random() * 3);
-    let computerChoice;
+const choices = ["rock", "paper", "scissors"];
 
-    if (random === 0) {
-        computerChoice = "rock";
-    }   else if (random === 1) {
-         computerChoice = "paper";
-    }   else {
-       computerChoice = "scissors";
-    }
+const buttonDiv = document.createElement("div");
+const result = document.createElement("div");
+const score = document.createElement("div");
 
-    return computerChoice;
-}
+choices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.id = choice;
+    buttonDiv.style.textAlign = "center";
+    buttonDiv.style.marginTop = "40px";
+    btn.style.fontSize = "24px";
+    btn.style.padding = "16px 32px";
+    btn.style.margin = "8px";
+    btn.style.cursor = "pointer";
+    btn.addEventListener("click", () => {
+        console.log(`You chose ${choice}`);
+    });
+    buttonDiv.appendChild(btn);
+});
+
+result.id = "result";
+score.id = "score";
+score.textContent = `Score: You ${humanScore} - Computer ${computerScore}`;
+
+document.body.appendChild(buttonDiv, result, score);
 
 function getHumanChoice() {
     const humanChoice = prompt("Choose rock, paper, or scissors:").toLowerCase();
